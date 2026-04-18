@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#6750A4</color>
+    <color name="ic_launcher_foreground">#FFFFFF</color>
+    <string name="app_name">Workout Generator</string>
+    <string name="arms">Arms</string>
+    <string name="available_equipment">Available equipment</string>
+    <string name="back">Back</string>
+    <string name="band">Band</string>
+    <string name="barbell">Barbell</string>
+    <string name="bodyweight">Bodyweight</string>
+    <string name="chest">Chest</string>
+    <string name="clear_all">Clear</string>
+    <string name="core">Core</string>
+    <string name="dumbbell">Dumbbell</string>
+    <string name="generate_workout">Generate workout</string>
+    <string name="generated_workout">Generated workout</string>
+    <string name="header_description">First choose the target muscle groups. Then the app recommends only the equipment that actually fits those muscles.</string>
+    <string name="header_title">Build today’s workout</string>
+    <string name="kettlebell">Kettlebell</string>
+    <string name="legs">Legs</string>
+    <string name="machine">Machine</string>
+    <string name="muscle_groups">Muscle groups</string>
+    <string name="no_muscle_selected_hint">Choose at least one muscle group above, and the app will recommend the usable equipment here.</string>
+    <string name="no_workout_description">First choose one or more muscle groups. Then pick from the recommended equipment and tap Generate workout.</string>
+    <string name="no_workout_yet">No workout yet</string>
+    <string name="pattern_carry">Carry</string>
+    <string name="pattern_core_flexion">Core flexion</string>
+    <string name="pattern_core_rotation">Core rotation</string>
+    <string name="pattern_core_stability">Core stability</string>
+    <string name="pattern_curl">Curl</string>
+    <string name="pattern_hinge">Hinge</string>
+    <string name="pattern_isolation">Isolation</string>
+    <string name="pattern_lunge">Lunge</string>
+    <string name="pattern_press">Press</string>
+    <string name="pattern_pull">Pull</string>
+    <string name="pattern_push">Push</string>
+    <string name="pattern_row">Row</string>
+    <string name="pattern_squat">Squat</string>
+    <string name="pattern_triceps">Triceps</string>
+    <string name="pick_muscles_first">Step 1: choose the muscle groups you want to train.</string>
+    <string name="recommended_equipment_only">Only compatible equipment is shown for the selected muscle groups.</string>
+    <string name="reps_value">Reps: %1$s</string>
+    <string name="select_all_recommended">Select all recommended</string>
+    <string name="select_muscle_to_see_equipment">Step 2 appears after muscle selection.</string>
+    <string name="selected_equipment_count">Equipment: %1$d</string>
+    <string name="selected_muscles_count">Muscles: %1$d</string>
+    <string name="sets_value">Sets: %1$d</string>
+    <string name="shoulders">Shoulders</string>
+    <string name="subtitle">Random plan based on muscles and equipment</string>
+    <string name="switch_language">Switch language</string>
+    <style name="Theme.WorkoutGeneratorApp" parent="Theme.AppCompat.DayNight.NoActionBar"/>
+</resources>
