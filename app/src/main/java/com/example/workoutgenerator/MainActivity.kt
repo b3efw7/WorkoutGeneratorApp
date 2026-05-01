@@ -18,6 +18,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -26,7 +29,7 @@ import androidx.compose.material.icons.automirrored.filled.TrendingFlat
 import androidx.compose.material.icons.automirrored.filled.ViewList
 import androidx.compose.material.icons.filled.AccessibilityNew
 import androidx.compose.material.icons.filled.ArrowDownward
-import androidx.compose.material.icons.filled.DirectionsWalk
+import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.KeyboardArrowUp
@@ -97,7 +100,8 @@ fun WorkoutApp() {
     var generatedWorkout by remember { mutableStateOf(listOf<GeneratedExercise>()) }
     val currentLanguage = LocaleManager.currentLanguage
     val context = LocalContext.current
-
+    val listState = rememberLazyListState()
+    val coroutineScope = rememberCoroutineScope()
     val recommendedEquipment = remember(selectedMuscles) {
         ExerciseRepository.compatibleEquipmentForMuscles(selectedMuscles)
     }
@@ -134,6 +138,7 @@ fun WorkoutApp() {
         }
     ) { padding ->
         LazyColumn(
+            state = listState,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding),
@@ -150,6 +155,10 @@ fun WorkoutApp() {
                             selectedMuscles = selectedMuscles,
                             selectedEquipment = selectedEquipment
                         )
+
+                        coroutineScope.launch {
+                            listState.animateScrollToItem(4)
+                        }
                     }
                 )
             }
@@ -520,7 +529,7 @@ fun Exercise.icon(): ImageVector = when (movementPattern) {
     MovementPattern.PULL -> Icons.Default.North
     MovementPattern.ROW -> Icons.AutoMirrored.Filled.TrendingFlat
     MovementPattern.SQUAT -> Icons.Default.ArrowDownward
-    MovementPattern.LUNGE -> Icons.Default.DirectionsWalk
+    MovementPattern.LUNGE -> Icons.AutoMirrored.Filled.DirectionsWalk
     MovementPattern.HINGE -> Icons.Default.UnfoldMore
     MovementPattern.CURL -> Icons.Default.Replay
     MovementPattern.TRICEPS -> Icons.Default.ExpandMore
